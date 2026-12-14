@@ -38,7 +38,40 @@ def xem_lop():
 
     return tong_hoc_phi
 
+
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
- pass
+    l_cu = None
+    l_moi = None
+
+    # Tìm lớp cũ và lớp mới
+    for l in lop:
+        if l["ma"] == lop_cu:
+            l_cu = l
+
+        if l["ma"] == lop_moi:
+            l_moi = l
+
+    # Kiểm tra hai lớp có tồn tại không
+    if l_cu is None or l_moi is None:
+        return False
+
+    # Kiểm tra sinh viên có trong lớp cũ không
+    if ma_sv not in l_cu["ds_sv"]:
+        return False
+
+    # Kiểm tra sinh viên đã có trong lớp mới chưa
+    if ma_sv in l_moi["ds_sv"]:
+        return False
+
+    # Kiểm tra lớp mới đã đủ sĩ số chưa
+    if len(l_moi["ds_sv"]) >= l_moi["si_so"]:
+        return False
+
+    # Chuyển sinh viên
+    l_cu["ds_sv"].remove(ma_sv)
+    l_moi["ds_sv"].append(ma_sv)
+
+    return True
+
 if __name__ == "__main__":
  print("Đăng ký lớp kỹ năng")
